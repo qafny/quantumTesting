@@ -58,14 +58,14 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(ccrz_gate, [0, 1, 2])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, self.gate_properties["CCRZ"], "ccrz")
+        self.add_custom_gate(gate, {None, None}, "ccrz")
 
     def add_cccx_gate(self):
         qc = QuantumCircuit(4, name = "cccx")
         qc.append(C3XGate(), [0, 1, 2, 3])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, self.gate_properties["CCCX"], "cccx")
+        self.add_custom_gate(gate, {None, None}, "cccx")
 
     def add_cccrz_gate(self):
         qc = QuantumCircuit(4, name = "cccrz")
@@ -74,14 +74,14 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(cccrz_gate, [0, 1, 2, 3])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, self.gate_properties["CCCRZ"], "cccrz")
+        self.add_custom_gate(gate, {None, None}, "cccrz")
 
     def add_ccccx_gate(self):
         qc = QuantumCircuit(5, name = "ccccx")
         qc.append(C4XGate(), [0, 1, 2, 3, 4])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, self.gate_properties["CCCCX"], "ccccx")
+        self.add_custom_gate(gate, {None, None}, "ccccx")
 
     def add_ccccrz_gate(self):
         qc = QuantumCircuit(5, name = "ccccrz")
@@ -90,7 +90,7 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(ccccrz_gate, [0, 1, 2, 3, 4])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, self.gate_properties["CCCCRZ"], "ccccrz")
+        self.add_custom_gate(gate, {None, None}, "ccccrz")
 
     def add_cccccx_gate(self):
         qc = QuantumCircuit(6, name = "cccccx")
@@ -98,7 +98,7 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(cccccx_gate, [0, 1, 2, 3, 4, 5])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, self.gate_properties["CCCCCX"], "cccccx")
+        self.add_custom_gate(gate, {None, None}, "cccccx")
 
     def add_cccccrz_gate(self):
         qc = QuantumCircuit(6, name = "cccccrz")
@@ -107,7 +107,7 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(cccccrz_gate, [0, 1, 2, 3, 4, 5])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, self.gate_properties["CCCCCRZ"], "cccccrz")
+        self.add_custom_gate(gate, {None, None}, "cccccrz")
 
 
 class ZRGateSetBasis(GateSetBasis):
