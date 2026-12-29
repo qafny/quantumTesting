@@ -15,5 +15,8 @@ lib/*
 .venv/
 .vscode/settings.json
 .idea/*
+.outputs/*
+local/*
+README.md.old
 venv/
 .outputs/
