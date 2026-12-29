@@ -2,17 +2,16 @@ import logging
 from typing import List, Dict, Any, Tuple, Optional
 import os
 import time
-
 from comparators.base import BaseComparator
 from evaluators.base import BaseEvaluator
 import helpers.qubits as helper_qubits
 from testers.base import BaseTester
 import math
 import numpy as np
-
 from testers.circuit_properties import get_properties_for_circuit
 from testers.circuit_properties.base import PropertyResult
 from writers.run_context import RunContext
+import comparators.types as comparator_types
 
 
 def compute_marginal_probabilities(state: List[Tuple[complex, Dict[str, bool]]], qubit_idx: int) -> float:
@@ -137,6 +136,10 @@ class QuCheckPropertiesPairwiseComparator(BaseComparator):
     @staticmethod
     def get_identifier() -> str:
         return "qcp"
+
+    @staticmethod
+    def get_type(self):
+        return comparator_types.COMPARATOR_TYPE_IO
 
     def compare(self) -> List[Dict[Any, Any]]:
         logging.info("Comparing using QuCheckPropertiesPairwiseComparator")
@@ -532,6 +535,10 @@ class QuCheckExpectedPropertiesComparator(BaseComparator):
     @staticmethod
     def get_identifier() -> str:
         return "qcio"
+
+    @staticmethod
+    def get_type(self):
+        return comparator_types.COMPARATOR_TYPE_IO
 
     def compare(self) -> List[Dict[Any, Any]]:
         logging.info("Comparing using QuCheckExpectedPropertiesComparator")

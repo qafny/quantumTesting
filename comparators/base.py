@@ -14,6 +14,11 @@ class BaseComparator(ABC):
     def get_identifier() -> str:
         pass
 
+    @staticmethod
+    @abstractmethod
+    def get_type(self):
+        pass
+
     def add_evaluator(self, evaluator: BaseEvaluator):
         self._evaluators.append(evaluator)
 

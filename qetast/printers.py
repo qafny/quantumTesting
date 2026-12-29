@@ -29,7 +29,7 @@ class QuantumCircuitPrinter(QETASTVisitor):
         return kwargs
 
     def visitRoot(self, node: QXRoot):
-        self.qc = QuantumCircuit(len(node.qubits()))
+        self.qc = QuantumCircuit(len(node.qubits()), global_phase=node.global_phase())
         return super(QuantumCircuitPrinter, self).visitRoot(node)
 
     def visitH(self, node: QXH):

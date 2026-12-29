@@ -1,14 +1,20 @@
+from abc import abstractmethod, ABC
 from typing import List, Dict, Tuple
 from qiskit import QuantumCircuit
 from qiskit.circuit import Parameter, Gate, Measure
 from qiskit.circuit.library import RZGate, C3XGate, C4XGate, XGate, HGate, CXGate, CRZGate, CCXGate, TGate, SGate, \
     CUGate
 
-class GateSetBasis:
+class GateSetBasis(ABC):
 
     def __init__(self, basis: List[Tuple[Gate, Dict]]):
         self.basis: List[Tuple[Gate, Dict]] = basis
         self.custom_gate_definitions: List[Tuple[Gate, Dict, str]] = []
+
+    @staticmethod
+    @abstractmethod
+    def get_identifier() -> str:
+        pass
 
     def get_gate_set(self):
         return self.basis
@@ -27,9 +33,6 @@ class RZXGatesetBasis(GateSetBasis):
     optimization, we need to define the dict. Check here: https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.transpiler.Target#add_instruction
     [ "x", "rz", "cx", "crz", "ccx", "ccrz", "cccx", "cccrz", "cccx", "ccccrz", "cccccx", "cccccrz"]
     '''
-    gate_properties = {
-        name: None for name in ("CCRZ", "CCCX", "CCCRZ", "CCCCX", "CCCCRZ", "CCCCCX", "CCCCCRZ",)
-    }
 
     def __init__(self):
         super(RZXGatesetBasis, self).__init__(basis = [
@@ -41,6 +44,10 @@ class RZXGatesetBasis(GateSetBasis):
         ])
 
         self.add_custom_gates()
+
+    @staticmethod
+    def get_identifier() -> str:
+        return "rzx"
 
     def add_custom_gates(self):
         self.add_ccrz_gate()
@@ -61,14 +68,14 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(ccrz_gate, [0, 1, 2])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, {None, None}, "ccrz")
+        self.add_custom_gate(gate, None, "ccrz")
 
     def add_cccx_gate(self):
         qc = QuantumCircuit(4, name = "cccx")
         qc.append(C3XGate(), [0, 1, 2, 3])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, {None, None}, "cccx")
+        self.add_custom_gate(gate, None, "cccx")
 
     def add_cccrz_gate(self):
         qc = QuantumCircuit(4, name = "cccrz")
@@ -77,14 +84,14 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(cccrz_gate, [0, 1, 2, 3])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, {None, None}, "cccrz")
+        self.add_custom_gate(gate, None, "cccrz")
 
     def add_ccccx_gate(self):
         qc = QuantumCircuit(5, name = "ccccx")
         qc.append(C4XGate(), [0, 1, 2, 3, 4])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, {None, None}, "ccccx")
+        self.add_custom_gate(gate, None, "ccccx")
 
     def add_ccccrz_gate(self):
         qc = QuantumCircuit(5, name = "ccccrz")
@@ -93,7 +100,7 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(ccccrz_gate, [0, 1, 2, 3, 4])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, {None, None}, "ccccrz")
+        self.add_custom_gate(gate, None, "ccccrz")
 
     def add_cccccx_gate(self):
         qc = QuantumCircuit(6, name = "cccccx")
@@ -101,7 +108,7 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(cccccx_gate, [0, 1, 2, 3, 4, 5])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, {None, None}, "cccccx")
+        self.add_custom_gate(gate, None, "cccccx")
 
     def add_cccccrz_gate(self):
         qc = QuantumCircuit(6, name = "cccccrz")
@@ -110,7 +117,7 @@ class RZXGatesetBasis(GateSetBasis):
         qc.append(cccccrz_gate, [0, 1, 2, 3, 4, 5])
 
         gate = qc.to_gate()
-        self.add_custom_gate(gate, {None, None}, "cccccrz")
+        self.add_custom_gate(gate, None, "cccccrz")
 
 
 class ZRGateSetBasis(GateSetBasis):
@@ -121,6 +128,10 @@ class ZRGateSetBasis(GateSetBasis):
             (CRZGate(Parameter("Theta")), None),
             (RZGate(Parameter("Phi")), None),
         ])
+
+    @staticmethod
+    def get_identifier() -> str:
+        return "zr"
 
 
 class CliffordGateSetBasis(GateSetBasis):
@@ -133,6 +144,10 @@ class CliffordGateSetBasis(GateSetBasis):
             (Measure(), None)
         ])
 
+    @staticmethod
+    def get_identifier() -> str:
+        return "clifford"
+
 
 class CliffordTGateSetBasis(GateSetBasis):
 
@@ -144,3 +159,7 @@ class CliffordTGateSetBasis(GateSetBasis):
             (TGate(), None),
             (Measure(), None)
         ])
+
+    @staticmethod
+    def get_identifier() -> str:
+        return "cliffordT"

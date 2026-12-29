@@ -1,17 +1,15 @@
-"""Compare each pass against the original circuit; record timings and errors."""
-
 import logging
 from time import perf_counter
-
 from comparators.base import BaseComparator
 from evaluators.qet import QETEvaluator
 from helpers.pass_timing import instrument_pass_classes
 import helpers.qubits as helper_qubits
+import comparators.types as comparator_types
 
 
 class OptimizationPassComparator(BaseComparator):
-    def __init__(
-        self,
+
+    def __init__(self,
         circuit,
         evaluator_classes,
         inputs,
@@ -34,6 +32,10 @@ class OptimizationPassComparator(BaseComparator):
     @staticmethod
     def get_identifier():
         return "optpass"
+
+    @staticmethod
+    def get_type(self):
+        return comparator_types.COMPARATOR_TYPE_TRANSFORMER
 
     def compare(self):
         self._evaluators.clear()

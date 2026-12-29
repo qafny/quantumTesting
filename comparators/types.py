@@ -1,0 +1,3 @@
+
+COMPARATOR_TYPE_IO = "io"
+COMPARATOR_TYPE_TRANSFORMER = "transformer"

@@ -1,18 +1,17 @@
 from typing import List
 from comparators.base import BaseComparator
 from comparators.qucheck import QuCheckPropertiesPairwiseComparator, QuCheckExpectedPropertiesComparator
-from comparators.simplestate import SimpleStatePairwiseComparator, SimpleStateExpectedOutputComparator
+from comparators.simplestate import SimpleStatePairwiseComparator, SimpleStateExpectedOutputComparator, \
+    SimpleStateExpectedStateComparator
 from evaluators.base import BaseEvaluator
 from evaluators.qet import QETEvaluator
 from evaluators.qucheck import QuCheckEvaluator
 from evaluators.tsim import TSimEvaluator
-from evaluators.optimization import (
-    QiskitCompilerOptimizationLevelZero,
-    QiskitCompilerOptimizationLevelOne,
-    QiskitCompilerOptimizationLevelTwo,
-    QiskitCompilerOptimizationLevelThree,
-)
-from evaluators.passes import Optimize1qGatesEvaluator
+from parser.transformers.base import BaseTransformer
+from parser.transformers.optimization_passes import Optimize1qGatesComponentTransformer, Optimize1qGatesDecompositionComponentTransformer, \
+    Optimize1qGatesSimpleCommutationComponentTransformer, CommutativeInverseCancellationComponentTransformer, \
+    OptimizeCliffordsComponentTransformer, OptimizeCliffordTComponentTransformer, Split2QUnitariesComponentTransformer, \
+    TwoQubitPeepholeComponentTransformer, CommutativeOptimizationComponentTransformer
 
 
 def parse_comparator(comparator_id: str) -> type[BaseComparator]:
@@ -20,6 +19,8 @@ def parse_comparator(comparator_id: str) -> type[BaseComparator]:
         return SimpleStatePairwiseComparator
     elif comparator_id == SimpleStateExpectedOutputComparator.get_identifier():
         return SimpleStateExpectedOutputComparator
+    elif comparator_id == SimpleStateExpectedStateComparator.get_identifier():
+        return SimpleStateExpectedStateComparator
     elif comparator_id == QuCheckPropertiesPairwiseComparator.get_identifier():
         return QuCheckPropertiesPairwiseComparator
     elif comparator_id == QuCheckExpectedPropertiesComparator.get_identifier():
@@ -38,17 +39,35 @@ def parse_evaluators_list(evaluators_list: List[str]) -> List[type[BaseEvaluator
             evals.append(TSimEvaluator)
         elif evaluator_id == QuCheckEvaluator.get_identifier():
             evals.append(QuCheckEvaluator)
-        elif evaluator_id == QiskitCompilerOptimizationLevelZero.get_identifier():
-            evals.append(QiskitCompilerOptimizationLevelZero)
-        elif evaluator_id == QiskitCompilerOptimizationLevelOne.get_identifier():
-            evals.append(QiskitCompilerOptimizationLevelOne)
-        elif evaluator_id == QiskitCompilerOptimizationLevelTwo.get_identifier():
-            evals.append(QiskitCompilerOptimizationLevelTwo)
-        elif evaluator_id == QiskitCompilerOptimizationLevelThree.get_identifier():
-            evals.append(QiskitCompilerOptimizationLevelThree)
-        elif evaluator_id == Optimize1qGatesEvaluator.get_identifier():
-            evals.append(Optimize1qGatesEvaluator)
         else:
             raise Exception(f"Unknown evaluator {evaluator_id}")
 
     return evals
+
+
+def parse_transformers_list(transformers_list: List[str]) -> List[type[BaseTransformer]]:
+    trans = []
+
+    for trans_id in transformers_list:
+        if trans_id == Optimize1qGatesComponentTransformer.get_identifier():
+            trans.append(Optimize1qGatesComponentTransformer)
+        elif trans_id == Optimize1qGatesDecompositionComponentTransformer.get_identifier():
+            trans.append(Optimize1qGatesDecompositionComponentTransformer)
+        elif trans_id == Optimize1qGatesSimpleCommutationComponentTransformer.get_identifier():
+            trans.append(Optimize1qGatesSimpleCommutationComponentTransformer)
+        elif trans_id == CommutativeInverseCancellationComponentTransformer.get_identifier():
+            trans.append(CommutativeInverseCancellationComponentTransformer)
+        elif trans_id == OptimizeCliffordsComponentTransformer.get_identifier():
+            trans.append(OptimizeCliffordsComponentTransformer)
+        elif trans_id == OptimizeCliffordTComponentTransformer.get_identifier():
+            trans.append(OptimizeCliffordTComponentTransformer)
+        elif trans_id == Split2QUnitariesComponentTransformer.get_identifier():
+            trans.append(Split2QUnitariesComponentTransformer)
+        elif trans_id == TwoQubitPeepholeComponentTransformer.get_identifier():
+            trans.append(TwoQubitPeepholeComponentTransformer)
+        elif trans_id == CommutativeOptimizationComponentTransformer.get_identifier():
+            trans.append(CommutativeOptimizationComponentTransformer)
+        else:
+            raise Exception(f"Unknown transformer {trans_id}")
+
+    return trans
