@@ -218,15 +218,23 @@ python qet.py --bench_path=benchmarks/arithmetic --comp=spa --out=.outputs --eva
 
 ## Parameter Definitions
 
+- `mode`: Mode of evaluation. Defaults to `io`. Required.
+  - `io`: Evaluates pure input circuits against input data. No transformations are applied on the input circuits. Typically used to compare the outputs between different circuits. **Ignores any transformers provided through the `trans` parameter.**
+  - `transformer`: Evaluates a transformed input circuit against input data. One or more selected transformations are applied to the input circuits. Typically used to compare a reference output against the outputs of the transformed input circuits. **Important: If chosen, `trans` parameter must be set. Only 1 evaluator can be provided through the `evals` parameter in this mode. No tags are accepted through `tags` parameter.**
 - `bench_path`: Path to the benchmark directory. This directory must contain a `.config.json` file.
 - `tags`: List of tags to use. See the end of this section for documentation.
 - `evals`: List of evaluators to use. Following options are available. Include `qet` for `QETSimulator` and `tsim` for QuEra's TSim Sampler. By default, both evaluators are used.
-  - `qet`: `QETSimulator`
+  - `qet-rzx`: `QETSimulator` with RZX Basis
+  - `qet-zr`: `QETSimulator` with ZR Basis
+  - `qet-clifford`: `QETSimulator` with Clifford Basis
+  - `qet-clifford-t`: `QETSimulator` with Clifford-T Basis
   - `tsim`: QuEra's TSim Sampler
   - `qchk`: QuCheck Evaluator
+- `trans`: Transformers to be used. Applied to the input circuits before any simulations.
 - `comp`: Comparator used for result comparison. The default comparator is `spa` (`Simple Pairwise Comparator`). Following options are available.
   - `spa`: For pairwise comparison of final states 
-  - `sio`: For final vs. expected state comparison
+  - `sio`: For expected vs. final **output** comparison
+  - `sis`: For reference vs. final **state** comparison (A state is a quantum state whereas the output is a measured outcome of a quantum state)
   - `qcp`: For pairwise comparison (between different evaluators) of QuCheck's PBT.
   - `qcio`: For QuCheck's PBT w.r.t. an expected value of a property.
 - `opt_level`: The optimization level to use for Qiskit Transpilation. Defaults to 0 (no optimization). Supports levels 0, 1, 2.
