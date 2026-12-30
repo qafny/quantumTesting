@@ -4,7 +4,7 @@ from comparators.qucheck import QuCheckPropertiesPairwiseComparator, QuCheckExpe
 from comparators.simplestate import SimpleStatePairwiseComparator, SimpleStateExpectedOutputComparator, \
     SimpleStateExpectedStateComparator
 from evaluators.base import BaseEvaluator
-from evaluators.qet import QETEvaluator
+from evaluators.qet import QETEvaluator, QETRZXEvaluator, QETZREvaluator, QETCliffordEvaluator, QETCliffordTEvaluator
 from evaluators.qucheck import QuCheckEvaluator
 from evaluators.tsim import TSimEvaluator
 from parser.transformers.base import BaseTransformer
@@ -33,8 +33,14 @@ def parse_evaluators_list(evaluators_list: List[str]) -> List[type[BaseEvaluator
     evals = []
 
     for evaluator_id in evaluators_list:
-        if evaluator_id == QETEvaluator.get_identifier():
-            evals.append(QETEvaluator)
+        if evaluator_id == QETRZXEvaluator.get_identifier():
+            evals.append(QETRZXEvaluator)
+        elif evaluator_id == QETZREvaluator.get_identifier():
+            evals.append(QETZREvaluator)
+        elif evaluator_id == QETCliffordEvaluator.get_identifier():
+            evals.append(QETCliffordEvaluator)
+        elif evaluator_id == QETCliffordTEvaluator.get_identifier():
+            evals.append(QETCliffordTEvaluator)
         elif evaluator_id == TSimEvaluator.get_identifier():
             evals.append(TSimEvaluator)
         elif evaluator_id == QuCheckEvaluator.get_identifier():
