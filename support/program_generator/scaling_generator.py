@@ -7,7 +7,7 @@ import random
 from pathlib import Path
 from typing import Dict, List
 
-from program_generator.generators.random_circuit_generator import (
+from support.program_generator.generators.random_circuit_generator import (
     generate_random_programs,
 )
 

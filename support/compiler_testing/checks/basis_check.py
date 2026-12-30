@@ -1,6 +1,6 @@
 from qiskit import QuantumCircuit
 
-from compiler_testing.reporting.result_models import BasisCheckResult, BasisSet
+from support.compiler_testing.reporting.result_models import BasisCheckResult, BasisSet
 
 
 def get_ops(circuit: QuantumCircuit) -> dict[str, int]:

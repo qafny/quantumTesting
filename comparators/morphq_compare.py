@@ -22,7 +22,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from program_generator.scaling_generator import (
+from support.program_generator.scaling_generator import (
     generate_random_inputs,
     generate_scaling_programs,
     write_benchmark,

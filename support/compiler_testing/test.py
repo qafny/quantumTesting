@@ -1,8 +1,6 @@
-from program_generator.generators.random_circuit_generator import generate_random_programs
-from compiler_testing.config.basis_sets import BASIS_SET_1, BASIS_SET_2
+from support.program_generator.generators.random_circuit_generator import generate_random_programs
+from support.compiler_testing.config.basis_sets import BASIS_SET_1
 from compiler_testing.runners.transpiler_test_runner import run_transpiler_tests
-from compiler_testing.reporting.summary_printer import print_summary
-from qiskit import qasm3
 
 
 def main():

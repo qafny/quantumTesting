@@ -1,4 +1,4 @@
-from compiler_testing.reporting.result_models import TranspilerTestResult
+from support.compiler_testing.reporting.result_models import TranspilerTestResult
 
 
 def print_result(result: TranspilerTestResult) -> None:

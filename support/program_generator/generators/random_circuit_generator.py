@@ -6,8 +6,8 @@ from .gate_registry import (
     get_gate_spec,
     validate_generation_gates,
 )
-from program_generator.models.generated_program import GeneratedProgram
-from program_generator.models.generation_config import GenerationConfig
+from support.program_generator.models.generated_program import GeneratedProgram
+from support.program_generator.models.generation_config import GenerationConfig
 
 
 def generate_random_circuit(config: GenerationConfig) -> GeneratedProgram:

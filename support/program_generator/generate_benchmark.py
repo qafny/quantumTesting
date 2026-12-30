@@ -5,8 +5,8 @@ Run from the project root: python -m program_generator.generate_benchmark ...
 
 import argparse
 
-from program_generator.benchmark_writer import write_benchmark
-from program_generator.generators.random_circuit_generator import generate_random_programs
+from support.program_generator.benchmark_writer import write_benchmark
+from support.program_generator.generators.random_circuit_generator import generate_random_programs
 
 
 def main() -> None:

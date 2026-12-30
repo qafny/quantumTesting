@@ -1,7 +1,7 @@
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Operator
 
-from compiler_testing.reporting.result_models import EquivalenceCheckResult
+from support.compiler_testing.reporting.result_models import EquivalenceCheckResult
 
 
 def check_equivalence(

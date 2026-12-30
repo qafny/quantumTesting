@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from generators.inputs import RandomInputGenerator
-from program_generator.models.generated_program import GeneratedProgram
+from support.program_generator.models.generated_program import GeneratedProgram
 
 
 def circuit_python_source(program: GeneratedProgram) -> str:

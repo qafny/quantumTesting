@@ -17,6 +17,6 @@ lib/*
 .idea/*
 .outputs/*
 local/*
-README.md.old
+support/README.md.old
 venv/
 .outputs/

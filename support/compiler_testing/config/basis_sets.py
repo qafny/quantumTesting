@@ -1,4 +1,4 @@
-from compiler_testing.reporting.result_models import BasisSet
+from support.compiler_testing.reporting.result_models import BasisSet
 
 
 CONTROLLED_UNITARY_GATE_NAMES = {
